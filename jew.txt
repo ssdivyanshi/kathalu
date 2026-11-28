@@ -33,6 +33,35 @@ RUN javac App.java
 # Run Java program
 CMD ["java", "App"]
 
+job.yaml
+apiVersion: batch/v1
+
+kind: Job
+
+metadata:
+  name: java-job
+
+spec:
+  template:
+    spec:
+      containers:
+        - name: jcont
+          image: ssdivyanshi/jrepo:1.0
+          imagePullPolicy: Always
+
+      restartPolicy: Never
+
+  backoffLimit: 0
+
+public class app {
+
+    public static void main(String[] args) {
+
+        System.out.println("Hello from Java Docker!");
+        System.out.println("My first Java application is running.");
+
+    }
+}
 
 
 2)class Calculator {
