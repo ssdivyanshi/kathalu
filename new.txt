@@ -1,0 +1,61 @@
+1)
+const http = require('http');
+
+const PORT = 3000;
+
+const server = http.createServer((req, res) => {
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/plain');
+    
+    // Get current date and time
+    const currentDateTime = new Date().toString();
+    
+    res.end(`Current Date and Time: ${currentDateTime}\n`);
+});
+
+server.listen(PORT, () => {
+    console.log(`Time server running at http://localhost:${PORT}/`);
+});
+
+
+
+FROM node:20
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["node", "app.js"]
+
+
+2)
+const student = {
+    name: "John",
+    rollNumber: "1",
+    branch: "Computer Science and Engineering"
+};
+
+
+
+
+console.log("--- Student Information ---");
+console.log(`Name:        ${student.name}`);
+console.log(`Roll Number: ${student.rollNumber}`);
+console.log(`Branch:      ${student.branch}`);
+
+{
+  "name": "devops-lab-server",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  }
+}
+
+
