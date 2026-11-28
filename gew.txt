@@ -1,0 +1,47 @@
+mkdir stories
+cd stories
+git init
+git branch -M main
+
+notepad index.html
+
+git add index.html
+git commit -m "Initial commit"
+
+git remote add origin https://github.com/YOUR-USERNAME/stories.git
+git remote -v
+git push -u origin main
+
+git switch -c chapter1
+
+notepad index.html
+git add index.html
+git commit -m "Add Chapter 1"
+git push -u origin chapter1
+
+git switch main
+git merge chapter1
+git push origin main
+
+git switch -c chapter2
+
+notepad index.html
+git add index.html
+git commit -m "Add Chapter 2"
+git push -u origin chapter2
+
+git switch main
+git merge chapter2
+git push origin main
+
+git branch -a
+git log --oneline --graph --all
+git status
+
+start index.html
+
+
+stories git
+
+
+
