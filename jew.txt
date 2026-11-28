@@ -1,0 +1,116 @@
+java
+
+1)
+import java.util.Scanner;
+import java.io.*;
+
+class App {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+System.out.print("Enter a value: ");
+int a = sc.nextInt();
+System.out.print("Enter b value: ");
+int b = sc.nextInt();
+int c = a + b;
+System.out.println("The sum of two values is: " + c);
+sc.close();
+}
+}
+
+
+# Use Java 17 image
+FROM eclipse-temurin:17-jdk-jammy
+
+# Set working directory
+WORKDIR /app
+
+# Copy Java source file
+COPY App.java /app/
+
+# Compile Java program
+RUN javac App.java
+
+# Run Java program
+CMD ["java", "App"]
+
+
+
+2)class Calculator {
+    int a, b;
+
+    // Parameterized constructor
+    Calculator(int x, int y) {
+        a = x;
+        b = y;
+    }
+
+    void addition() {
+        System.out.println("Addition = " + (a + b));
+    }
+
+    void multiplication() {
+        System.out.println("Multiplication = " + (a * b));
+    }
+}
+
+class App {
+    public static void main(String[] args) {
+        Calculator obj = new Calculator(10, 20);
+
+        obj.addition();
+        obj.multiplication();
+    }
+}
+
+
+3)
+class Animal {
+    void eat() {
+        System.out.println("Animal is eating");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Dog is barking");
+    }
+}
+
+class App {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+
+        d.eat();   // Inherited method
+        d.bark();  // Dog's own method
+    }
+}
+
+
+4)import java.util.Scanner;
+
+class App {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int number = sc.nextInt();
+
+        int original = number;
+        int reverse = 0;
+
+        while (number != 0) {
+            int digit = number % 10;
+            reverse = reverse * 10 + digit;
+            number = number / 10;
+        }
+
+        if (original == reverse) {
+            System.out.println(original + " is a Palindrome");
+        } else {
+            System.out.println(original + " is not a Palindrome");
+        }
+
+        sc.close();
+    }
+}
+
